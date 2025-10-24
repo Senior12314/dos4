@@ -1,0 +1,49 @@
+{
+  "proxy_port": 25565,
+  "web_port": 8080,
+  "servers": {
+    "example_server": {
+      "backend_ip": "192.168.1.100",
+      "backend_port": 25565,
+      "proxy_port": 25566,
+      "status": "online",
+      "last_check": 1640995200
+    }
+  },
+  "protection": {
+    "max_connections_per_ip": 10,
+    "rate_limit_per_minute": 100,
+    "auto_block_threshold": 50,
+    "ddos_protection": {
+      "enabled": true,
+      "threshold_connections": 50,
+      "threshold_packets_per_second": 1000,
+      "auto_block": true,
+      "block_duration_minutes": 60
+    }
+  },
+  "firewall": {
+    "default_policy": "deny",
+    "allowed_ports": [22, 80, 443, 8080, 25565, 25566, 25567, 25568, 25569, 25570],
+    "rate_limits": {
+      "max_connections_per_ip": 10,
+      "max_connections_per_minute": 100,
+      "block_duration_minutes": 60
+    },
+    "whitelist": [],
+    "blacklist": []
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "proxy.log",
+    "max_size_mb": 100,
+    "backup_count": 5
+  },
+  "monitoring": {
+    "enabled": true,
+    "check_interval_seconds": 30,
+    "alert_threshold_connections": 100,
+    "alert_threshold_memory_percent": 90,
+    "alert_threshold_cpu_percent": 90
+  }
+}

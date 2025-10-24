@@ -1,0 +1,11 @@
+aiohttp==3.8.6
+psutil==5.9.6
+asyncio
+struct
+json
+time
+logging
+subprocess
+threading
+typing
+ipaddress
